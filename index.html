@@ -1,0 +1,451 @@
+<html class="light" lang="zh-TW"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Square News - 沉浸式新聞體驗</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&amp;family=Work+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {primary: "#1A1A1A", secondary: "#A8B49E", tertiary: "#D6A07E", "background-light": "#f7f7f7", "background-dark": "#191919", "card-light": "#FFFFFF", "card-dark": "#36393F", "text-main": "#333333", "text-muted": "#6B7280", "bias-left": "#60a5fa", "bias-center": "#a78bfa", "bias-right": "#f87171", "accent-alert": "#FBBD24"}, fontFamily: {display: "Work Sans"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}}}};</script>
+<style type="text/tailwindcss">
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D4C9BC;border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #BFA992;
+    }
+    .bias-bar-segment {
+      height: 6px;
+      border-radius: 3px;
+    }
+    .grid-article-1 {
+        grid-area: article-1;
+    }
+    .grid-article-2 {
+        grid-area: article-2;
+    }
+    .grid-article-3 {
+        grid-area: article-3;
+    }
+    .grid-article-4 {
+        grid-area: article-4;
+    }
+    .grid-article-5 {
+        grid-area: article-5;
+    }
+    .grid-trending {
+        grid-area: trending;
+    }
+    .grid-balance {
+        grid-area: balance;
+    }
+    @media (min-width: 1024px) {.main-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-areas:
+                "article-1 article-1 article-1 article-1"
+                "article-2 article-2 article-3 article-3"
+                "article-4 article-4 trending trending"
+                "article-5 article-5 balance balance";
+            gap: 1.5rem;
+        }
+        .main-grid > section:first-child {
+            grid-area: article-1;
+        }
+    }
+    @media (min-width: 1280px) {.main-grid {
+            grid-template-columns: repeat(6, 1fr);
+            grid-template-areas:
+                "article-1 article-1 article-1 article-1 article-1 article-1"
+                "article-2 article-2 article-3 article-3 article-4 article-4"
+                "trending trending article-5 article-5 balance balance";
+            gap: 1.5rem;
+        }
+    }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-main antialiased min-h-screen flex flex-col overflow-x-hidden">
+<div class="fixed inset-0 bg-black/30 z-[55] hidden lg:hidden transition-opacity duration-300 opacity-0" id="drawer-backdrop" onclick="toggleDrawer()"></div>
+<header class="sticky top-0 z-50 flex items-center justify-between border-b border-slate-200 dark:border-slate-800 bg-card-light dark:bg-card-dark px-6 py-3 shadow-sm">
+<div class="flex items-center gap-4">
+<button class="lg:hidden flex h-10 w-10 items-center justify-center rounded-full text-text-main hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" onclick="toggleDrawer()">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="flex items-center gap-3">
+<div class="flex h-10 w-10 items-center justify-center rounded bg-primary text-white">
+<span class="material-symbols-outlined text-[26px]">grid_view</span>
+</div>
+<h2 class="text-xl font-bold tracking-tight text-text-main dark:text-white">Square News</h2>
+</div>
+</div>
+<nav class="hidden lg:flex items-center gap-6">
+<a class="flex items-center gap-2 rounded-lg px-3 py-2 text-primary font-medium" href="#">
+<span class="material-symbols-outlined fill-1">home</span>
+<span>頭條新聞</span>
+</a>
+<a class="flex items-center gap-2 rounded-lg px-3 py-2 text-text-main hover:bg-slate-100 dark:text-white dark:hover:bg-slate-800/50 transition-colors" href="#">
+<span class="material-symbols-outlined">newspaper</span>
+<span>我的動態</span>
+</a>
+<a class="flex items-center gap-2 rounded-lg px-3 py-2 text-text-main hover:bg-slate-100 dark:text-white dark:hover:bg-slate-800/50 transition-colors" href="#">
+<span class="material-symbols-outlined">visibility_off</span>
+<span>盲點偵測</span>
+</a>
+<a class="flex items-center gap-2 rounded-lg px-3 py-2 text-text-main hover:bg-slate-100 dark:text-white dark:hover:bg-slate-800/50 transition-colors" href="#">
+<span class="material-symbols-outlined">bookmark</span>
+<span>收藏文章</span>
+</a>
+</nav>
+<label class="hidden md:flex flex-col min-w-[320px] max-w-sm flex-1 mx-auto">
+<div class="flex w-full items-center rounded-lg bg-slate-100 dark:bg-slate-800 border border-transparent focus-within:border-primary/50 transition-colors">
+<div class="flex h-10 items-center justify-center pl-3 text-text-muted">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="h-10 w-full flex-1 rounded-lg border-none bg-transparent px-3 text-sm text-text-main placeholder:text-text-muted focus:ring-0" placeholder="搜尋主題、來源或地點..."/>
+</div>
+</label>
+<div class="flex items-center gap-4">
+<button class="relative flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800 text-text-main hover:bg-slate-200 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute right-2 top-2 h-2.5 w-2.5 rounded-full bg-red-500 border-2 border-white"></span>
+</button>
+<div class="h-10 w-10 overflow-hidden rounded-full bg-cover bg-center ring-2 ring-white" data-alt="User profile avatar showing a smiling person" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCbLzSflY5CuviGuPkcAu1AwkDAyevH2zMcPw1Ibzzp4zQWg7OdpGaCPelQQ1cMfkkepYUpg9sdyK-vdJuaTsFhZC5_bD10odGia8EbqwNxmUkg473p4y8VmoG4LwFGYejDy1JluJ_GuY1Q99mTJkX3khSzxhLcTPimNJTPylFxjNb5N0fGfchsWnX1cCLvTobpaKPVhWLZ41FcIbvHZQU2NjyAD9OKXyUAYM84a_g1R6kocLit9N9BSDBlb4kkI2b8qqMjFGV7p5sA');"></div>
+</div>
+</header>
+<aside class="fixed top-0 left-0 w-[280px] h-full bg-card-light dark:bg-card-dark shadow-lg z-[60] transform -translate-x-full transition-transform duration-300 lg:hidden flex flex-col py-6" id="mobile-drawer">
+<div class="flex items-center justify-between px-6 mb-8">
+<h2 class="text-xl font-bold tracking-tight text-text-main dark:text-white">Square News</h2>
+<button class="text-text-muted hover:text-primary" onclick="toggleDrawer()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<nav class="flex flex-col gap-2 px-4">
+<h3 class="px-3 text-xs font-bold uppercase tracking-wider text-text-muted mb-2">動態消息</h3>
+<a class="flex items-center gap-3 rounded-lg bg-primary/10 px-3 py-2.5 text-primary font-medium" href="#">
+<span class="material-symbols-outlined fill-1">home</span>
+<span>頭條新聞</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-text-main hover:bg-slate-100 dark:text-white dark:hover:bg-slate-800/50 transition-colors" href="#">
+<span class="material-symbols-outlined">newspaper</span>
+<span>我的動態</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-text-main hover:bg-slate-100 dark:text-white dark:hover:bg-slate-800/50 transition-colors" href="#">
+<span class="material-symbols-outlined">visibility_off</span>
+<span>盲點偵測</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-text-main hover:bg-slate-100 dark:text-white dark:hover:bg-slate-800/50 transition-colors" href="#">
+<span class="material-symbols-outlined">bookmark</span>
+<span>收藏文章</span>
+</a>
+</nav>
+<nav class="flex flex-col gap-2 mt-8 px-4">
+<h3 class="px-3 text-xs font-bold uppercase tracking-wider text-text-muted mb-2">新聞分類</h3>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-text-main hover:bg-slate-100 dark:text-white dark:hover:bg-slate-800/50 transition-colors" href="#">
+<span class="material-symbols-outlined text-text-muted text-[20px]">public</span>
+<span>國際</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-text-main hover:bg-slate-100 dark:text-white dark:hover:bg-slate-800/50 transition-colors" href="#">
+<span class="material-symbols-outlined text-text-muted text-[20px]">policy</span>
+<span>政治</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-text-main hover:bg-slate-100 dark:text-white dark:hover:bg-slate-800/50 transition-colors" href="#">
+<span class="material-symbols-outlined text-text-muted text-[20px]">science</span>
+<span>科技</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-text-main hover:bg-slate-100 dark:text-white dark:hover:bg-slate-800/50 transition-colors" href="#">
+<span class="material-symbols-outlined text-text-muted text-[20px]">trending_up</span>
+<span>商業</span>
+</a>
+</nav>
+</aside>
+<main class="flex min-w-0 flex-1 flex-col gap-6 p-4 md:p-6 lg:p-8 max-w-[1440px] mx-auto w-full">
+<div class="main-grid">
+<section class="group relative overflow-hidden rounded-xl bg-card-light dark:bg-card-dark shadow-lg hover:shadow-xl transition-shadow col-span-full grid-article-1">
+<div class="relative h-[320px] md:h-[400px] w-full">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="International delegates seated at a round table during a climate summit" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCT26Oad6x2LRY__E2O9FFH9aL_XGKFo8kdxeQ5ITsWAaCTb_ufmdn2C859DstdWdFcAnagrCIfb-zl6la5lIqzWIW26vGGaANavoMr-8gR-KbOBXncb7IRgrUYnuJF13AfrWvGX90kmqIE5YJIlKgw5VikbOSFv_q90mo8kf5pQ14DWDDaCnDqWrXgbt_CYZdylb8ZU2pv7hVtRx9E-rQuBhN4IxpM6o0LFIR-MeoKcR4ZF5NoscLxwPR4zWaSwelbCcl-SlINOtYU');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-6 md:p-8">
+<div class="mb-2 flex items-center gap-2">
+<span class="rounded bg-tertiary/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">即時快訊</span>
+<span class="text-xs font-medium text-gray-300">氣候 • 2 小時前</span>
+</div>
+<h1 class="mb-3 text-2xl md:text-3xl font-bold leading-tight text-white">全球峰會達成歷史性碳排放協議</h1>
+<p class="mb-4 max-w-2xl text-sm md:text-base text-gray-200 line-clamp-2">來自 195 個國家的代表簽署了一項具有約束力的公約，承諾在 2030 年前將排放量減少 45%，標誌著國際氣候政策的重要轉捩點。</p>
+<div class="flex flex-wrap gap-2">
+<button class="flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-secondary transition-colors">
+                        閱讀摘要
+                    </button>
+<div class="flex items-center gap-2 rounded-lg bg-white/20 px-3 py-2 text-sm text-white backdrop-blur-sm">
+<span class="material-symbols-outlined text-[18px]">group_work</span>
+<span>42 個來源</span>
+</div>
+<button class="flex items-center gap-2 rounded-lg bg-white/20 px-3 py-2 text-sm text-white backdrop-blur-sm hover:bg-white/30 transition-colors">
+<span class="material-symbols-outlined text-[18px]">share</span>
+<span>Threads</span>
+</button>
+</div>
+</div>
+</div>
+<div class="flex flex-col md:flex-row items-center justify-between border-t border-slate-100 bg-card-light dark:bg-card-dark dark:border-slate-800 px-6 py-3">
+<div class="flex flex-col gap-1">
+<span class="text-[10px] font-bold uppercase tracking-wider text-text-muted">報導分佈</span>
+<div class="flex h-2 w-48 gap-1 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+<div class="w-[25%] bg-bias-left" title="25% 左派傾向來源"></div>
+<div class="w-[55%] bg-bias-center" title="55% 中立來源"></div>
+<div class="w-[20%] bg-bias-right" title="20% 右派傾向來源"></div>
+</div>
+</div>
+<div class="flex gap-4 text-xs font-medium text-text-muted mt-2 md:mt-0">
+<span class="flex items-center gap-1"><div class="h-2 w-2 rounded-full bg-bias-left"></div>左派</span>
+<span class="flex items-center gap-1"><div class="h-2 w-2 rounded-full bg-bias-center"></div>中立</span>
+<span class="flex items-center gap-1"><div class="h-2 w-2 rounded-full bg-bias-right"></div>右派</span>
+</div>
+</div>
+</section>
+<article class="rounded-xl bg-card-light dark:bg-card-dark p-5 shadow-sm border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition-colors grid-article-2">
+<div class="mb-4 flex items-start justify-between">
+<div>
+<div class="mb-1 flex items-center gap-2">
+<span class="text-xs font-bold uppercase text-primary">科技</span>
+<span class="text-xs text-text-muted">• 4 小時前</span>
+</div>
+<h2 class="text-xl font-bold text-text-main dark:text-white hover:text-primary cursor-pointer">科技巨頭宣佈量子運算重大突破</h2>
+</div>
+<button class="text-text-muted hover:text-primary">
+<span class="material-symbols-outlined">bookmark_add</span>
+</button>
+</div>
+<div class="grid gap-4 md:grid-cols-1">
+<a class="group flex flex-col gap-2 rounded-lg bg-background-light dark:bg-background-dark p-3 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800" href="#">
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-bold text-text-muted flex items-center gap-1">
+<span class="block h-1.5 w-1.5 rounded-full bg-bias-left"></span> THE VERGE
+                    </span>
+<span class="text-[10px] text-text-muted">高可信度</span>
+</div>
+<h4 class="text-sm font-medium leading-snug text-text-main dark:text-gray-200 group-hover:text-primary">量子飛躍：新晶片如何徹底改變 AI 模型。</h4>
+</a>
+<a class="group flex flex-col gap-2 rounded-lg bg-background-light dark:bg-background-dark p-3 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800" href="#">
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-bold text-text-muted flex items-center gap-1">
+<span class="block h-1.5 w-1.5 rounded-full bg-bias-center"></span> REUTERS
+                    </span>
+<span class="text-[10px] text-text-muted">高可信度</span>
+</div>
+<h4 class="text-sm font-medium leading-snug text-text-main dark:text-gray-200 group-hover:text-primary">科技巨頭揭露 1000 量子位元處理器，宣稱擴展性問題已解。</h4>
+</a>
+<a class="group flex flex-col gap-2 rounded-lg bg-background-light dark:bg-background-dark p-3 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800" href="#">
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-bold text-text-muted flex items-center gap-1">
+<span class="block h-1.5 w-1.5 rounded-full bg-bias-right"></span> WSJ
+                    </span>
+<span class="text-[10px] text-text-muted">高可信度</span>
+</div>
+<h4 class="text-sm font-medium leading-snug text-text-main dark:text-gray-200 group-hover:text-primary">市場反應：量子公告發布後股價飆升 12%。</h4>
+</a>
+</div>
+<div class="mt-4 flex items-center justify-between border-t border-slate-100 dark:border-slate-800 pt-3">
+<span class="text-xs text-text-muted">基於 24 篇報導的分析</span>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-1 text-xs font-semibold text-text-muted hover:text-primary transition-colors" title="轉發到 Threads">
+<span class="material-symbols-outlined text-[16px]">share</span>
+<span>Threads</span>
+</button>
+<button class="flex items-center text-xs font-semibold text-primary hover:underline">
+                查看完整報導 <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</article>
+<article class="rounded-xl bg-card-light dark:bg-card-dark p-5 shadow-sm border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition-colors grid-article-3">
+<div class="mb-4 flex items-start justify-between">
+<div>
+<div class="mb-1 flex items-center gap-2">
+<span class="text-xs font-bold uppercase text-primary">政治</span>
+<span class="text-xs text-text-muted">• 6 小時前</span>
+</div>
+<h2 class="text-xl font-bold text-text-main dark:text-white hover:text-primary cursor-pointer">參議院在午夜會議後通過基礎設施法案</h2>
+</div>
+<button class="text-text-muted hover:text-primary">
+<span class="material-symbols-outlined">bookmark_add</span>
+</button>
+</div>
+<div class="mb-4 flex items-center gap-3 rounded-lg bg-secondary/10 dark:bg-secondary/20 px-4 py-2 border border-secondary/30 dark:border-secondary/50">
+<span class="material-symbols-outlined text-secondary dark:text-secondary">visibility_off</span>
+<p class="text-sm font-medium text-secondary dark:text-secondary-light">
+<span class="font-bold">盲點提醒：</span> 此新聞主要由 <span class="font-bold text-bias-left">偏左派</span> 媒體報導。
+            </p>
+</div>
+<div class="flex flex-col gap-3">
+<div class="flex items-start gap-4 p-2 hover:bg-background-light dark:hover:bg-background-dark/50 rounded-lg transition-colors cursor-pointer">
+<div class="h-16 w-24 shrink-0 rounded bg-cover bg-center" data-alt="Capitol building at night with lights on" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDfjxygLC0t-t9oXY9NSpl2KSCd9IQOg6uw_P0DusJc6rxbXzdkw7LmnaASPcXz5xU7bSfGFkEiFTlfh7kZ0VoGH6Ew1TfatEk6Pa0Xbawe629cRciUwjgKiS5fGOn6n8P1Ad2_7iI_y7uwZoE9LZHgvB8favsYsJkPEeAGbvwXeR13InISXQn0JMqLG7H34_QefbM77t3H2xQt-hH174G-XKEdLeY_x72_cKJD8KlY5a45a7VQngr411LPVM5YHh7tp-o3F4pvZVnL');"></div>
+<div class="flex-1">
+<h4 class="text-base font-semibold text-text-main dark:text-white">兩黨合作確保橋樑與寬頻建設資金。</h4>
+<div class="mt-1 flex items-center gap-2 text-xs text-text-muted">
+<span class="font-bold text-bias-left">CNN</span>
+<span>•</span>
+<span>15 分鐘閱讀</span>
+</div>
+</div>
+</div>
+<div class="flex items-start gap-4 p-2 hover:bg-background-light dark:hover:bg-background-dark/50 rounded-lg transition-colors cursor-pointer">
+<div class="h-16 w-24 shrink-0 rounded bg-cover bg-center" data-alt="Construction workers on a bridge" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCTLg0ppO0AgB2spkce3MSKb-0cqcsrRtNIBlvf6LsNJCGHNC1lL9S0h1bmsa-fGxesgEYLi-AKgzx9lQTPURylZu50kClrIXVpr72otm-YBqHAGwf8HYjmH8jsBg_vudrHkaflhcdV0EwALmvc3pN6TZcFOUVyVsQPcPLRDpmYoeRiQX_C5hPatzrDDaEliaXpJqQzQ19lfSD1T3C9kSe8DW6qJTGGzxM9LeM37vLR410_nn-W_SRxGUYAerQQwbXnC0SytEGVFvOw');"></div>
+<div class="flex-1">
+<h4 class="text-base font-semibold text-text-main dark:text-white">這份 2000 頁的基礎設施文件中究竟有什麼？</h4>
+<div class="mt-1 flex items-center gap-2 text-xs text-text-muted">
+<span class="font-bold text-bias-center">AP News</span>
+<span>•</span>
+<span>10 分鐘閱讀</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-3 flex items-center justify-end border-t border-slate-100 dark:border-slate-800 pt-3">
+<button class="flex items-center gap-1 text-xs font-semibold text-text-muted hover:text-primary transition-colors" title="轉發到 Threads">
+<span class="material-symbols-outlined text-[16px]">share</span>
+<span>Threads</span>
+</button>
+</div>
+</article>
+<div class="rounded-xl bg-card-light dark:bg-card-dark p-5 shadow-sm border border-slate-100 dark:border-slate-800 grid-trending">
+<div class="mb-4 flex items-center justify-between">
+<h3 class="font-bold text-text-main dark:text-white">現正熱門</h3>
+<span class="material-symbols-outlined text-primary">trending_up</span>
+</div>
+<ul class="flex flex-col gap-4">
+<li class="group cursor-pointer">
+<span class="block text-xs font-medium text-text-muted uppercase">1 • 財經</span>
+<p class="text-sm font-semibold text-text-main dark:text-white group-hover:text-primary">加密貨幣監管</p>
+<div class="mt-1 flex h-1 w-full gap-0.5 rounded-full overflow-hidden bg-slate-100">
+<div class="w-1/3 bg-bias-left"></div><div class="w-1/3 bg-bias-center"></div><div class="w-1/3 bg-bias-right"></div>
+</div>
+</li>
+<li class="group cursor-pointer">
+<span class="block text-xs font-medium text-text-muted uppercase">2 • 體育</span>
+<p class="text-sm font-semibold text-text-main dark:text-white group-hover:text-primary">世界盃決賽</p>
+<div class="mt-1 flex h-1 w-full gap-0.5 rounded-full overflow-hidden bg-slate-100">
+<div class="w-1/2 bg-bias-center"></div><div class="w-1/2 bg-bias-right"></div>
+</div>
+</li>
+<li class="group cursor-pointer">
+<span class="block text-xs font-medium text-text-muted uppercase">3 • 健康</span>
+<p class="text-sm font-semibold text-text-main dark:text-white group-hover:text-primary">新疫苗指南</p>
+<div class="mt-1 flex h-1 w-full gap-0.5 rounded-full overflow-hidden bg-slate-100">
+<div class="w-[80%] bg-bias-left"></div><div class="w-[20%] bg-bias-center"></div>
+</div>
+</li>
+<li class="group cursor-pointer">
+<span class="block text-xs font-medium text-text-muted uppercase">4 • 太空</span>
+<p class="text-sm font-semibold text-text-main dark:text-white group-hover:text-primary">火星殖民計劃</p>
+<div class="mt-1 flex h-1 w-full gap-0.5 rounded-full overflow-hidden bg-slate-100">
+<div class="w-full bg-bias-center"></div>
+</div>
+</li>
+</ul>
+</div>
+<article class="rounded-xl bg-card-light dark:bg-card-dark p-5 shadow-sm border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition-colors grid-article-4">
+<div class="mb-4 flex items-start justify-between">
+<div>
+<div class="mb-1 flex items-center gap-2">
+<span class="text-xs font-bold uppercase text-tertiary">文化</span>
+<span class="text-xs text-text-muted">• 8 小時前</span>
+</div>
+<h2 class="text-xl font-bold text-text-main dark:text-white hover:text-tertiary cursor-pointer">數位時代下的傳統手工藝復興</h2>
+</div>
+<button class="text-text-muted hover:text-tertiary">
+<span class="material-symbols-outlined">bookmark_add</span>
+</button>
+</div>
+<div class="relative h-48 w-full mb-4 rounded-lg overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Artisan crafting pottery by hand" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCTLg0ppO0AgB2spkce3MSKb-0cqcsrRtNIBlvf6LsNJCGHNC1lL9S0h1bmsa-fGxesgEYLi-AKgzx9lQTPURylZu50kClrIXVpr72otm-YBqHAGwf8HYjmH8jsBg_vudrHkaflhcdV0EwALmvc3pN6TZcFOUVyVsQPcPLRDpmYoeRiQX_C5hPatzrDDaEliaXpJqQzQ19lfSD1T3C9kSe8DW6qJTGGzxM9LeM37vLR410_nn-W_SRxGUYAerQQwbXnC0SytEGVFvOw');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+</div>
+<p class="text-sm text-text-main dark:text-gray-200 line-clamp-3 mb-4">隨著新興技術的發展，全球各地年輕一代開始重新擁抱並創新傳統手工藝，為其注入新的生命力。</p>
+<div class="flex items-center justify-between border-t border-slate-100 dark:border-slate-800 pt-3">
+<span class="text-xs text-text-muted">深入報導</span>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-1 text-xs font-semibold text-text-muted hover:text-tertiary transition-colors" title="轉發到 Threads">
+<span class="material-symbols-outlined text-[16px]">share</span>
+<span>Threads</span>
+</button>
+<button class="flex items-center text-xs font-semibold text-tertiary hover:underline">
+                閱讀全文 <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</article>
+<article class="rounded-xl bg-card-light dark:bg-card-dark p-5 shadow-sm border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition-colors grid-article-5">
+<div class="mb-4 flex items-start justify-between">
+<div>
+<div class="mb-1 flex items-center gap-2">
+<span class="text-xs font-bold uppercase text-secondary">環境</span>
+<span class="text-xs text-text-muted">• 1 天前</span>
+</div>
+<h2 class="text-xl font-bold text-text-main dark:text-white hover:text-secondary cursor-pointer">海洋塑膠污染：創新解決方案帶來希望</h2>
+</div>
+<button class="text-text-muted hover:text-secondary">
+<span class="material-symbols-outlined">bookmark_add</span>
+</button>
+</div>
+<div class="relative h-48 w-full mb-4 rounded-lg overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Clean ocean water with marine life visible" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCbLzSflY5CuviGuPkcAu1AwkDAyevH2zMcPw1Ibzzp4zQWg7OdpGaCPelQQ1cMfkkepYUpg9sdyK-vdJuaTsFhZC5_bD10odGia8EbqwNxmUkg473p4y8VmoG4LwFGYejDy1JluJ_GuY1Q99mTJkX3khSzxhLcTPimNJTPylFxjNb5N0fGfchsWnX1cCLvTobpaKPVhWLZ41FcIbvHZQU2NjyAD9OKXyUAYM84a_g1R6kocLit9N9BSDBlb4kkI2b8qqMjFGV7p5sA');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+</div>
+<p class="text-sm text-text-main dark:text-gray-200 line-clamp-3 mb-4">從水下機器人到生物可降解材料，多項創新技術正被開發以應對日益嚴重的海洋塑膠危機。</p>
+<div class="flex items-center justify-between border-t border-slate-100 dark:border-slate-800 pt-3">
+<span class="text-xs text-text-muted">特別報導</span>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-1 text-xs font-semibold text-text-muted hover:text-secondary transition-colors" title="轉發到 Threads">
+<span class="material-symbols-outlined text-[16px]">share</span>
+<span>Threads</span>
+</button>
+<button class="flex items-center text-xs font-semibold text-secondary hover:underline">
+                瞭解更多 <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</article>
+<div class="rounded-xl bg-card-light dark:bg-card-dark p-5 shadow-sm border border-slate-100 dark:border-slate-800 grid-balance">
+<h3 class="mb-3 font-bold text-text-main dark:text-white">您的閱讀平衡</h3>
+<div class="flex items-center justify-center py-4">
+<div class="relative size-32 rounded-full border-[12px] border-l-bias-left border-t-bias-center border-r-bias-center border-b-bias-right box-content">
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-2xl font-bold text-text-main dark:text-white">中立</span>
+<span class="text-xs text-text-muted">閱讀傾向</span>
+</div>
+</div>
+</div>
+<p class="text-center text-xs text-text-muted mb-3">本週您閱讀了 60% 中立、25% 左派和 15% 右派來源的報導。</p>
+<button class="w-full rounded-lg border border-slate-200 py-2 text-sm font-medium text-text-main hover:bg-slate-50 dark:border-slate-700 dark:text-gray-200 dark:hover:bg-slate-800 mb-3">查看詳細報告</button>
+<button class="w-full flex items-center justify-center gap-2 rounded-lg bg-black text-white py-2 text-sm font-medium hover:bg-gray-800 dark:bg-white dark:text-black dark:hover:bg-gray-200 transition-colors">
+<span class="material-symbols-outlined text-[18px]">share</span>
+<span>分享到 Threads</span>
+</button>
+</div>
+</div>
+</main>
+<script>
+    function toggleDrawer() {
+        const drawer = document.getElementById('mobile-drawer');
+        const backdrop = document.getElementById('drawer-backdrop');
+        if (drawer.classList.contains('-translate-x-full')) {
+            drawer.classList.remove('-translate-x-full');
+            backdrop.classList.remove('hidden');
+            setTimeout(() => backdrop.classList.remove('opacity-0'), 10);
+            document.body.style.overflow = 'hidden'; // Prevent scrolling
+        } else {
+            backdrop.classList.add('opacity-0');
+            drawer.classList.add('-translate-x-full');
+            setTimeout(() => backdrop.classList.add('hidden'), 300); // Hide after transition
+            document.body.style.overflow = ''; // Restore scrolling
+        }
+    }
+</script>
+</body></html>
